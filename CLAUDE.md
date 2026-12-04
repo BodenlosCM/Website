@@ -1,0 +1,13 @@
+# Regeln für dieses Repo
+- Arbeite nie direkt auf main. Lege für jede Aufgabe einen Branch an und öffne am Ende einen Pull Request.
+- Hole vor Arbeitsbeginn den neuesten Stand (git pull).
+- Kontext, Entscheidungen und Protokoll: docs/uebergabe.md – jede größere Änderung dort im Abschnitt „Protokoll“ eintragen.
+- Struktur: /index.html (Weiche), /hausbesitzer/, /hausbesitzer/konfigurator/, /hausbesitzer/haus-check/, /kommunen/, /impressum/, /datenschutz/, /assets/.
+- Tools für Kommunen liegen unter /kommunen/<toolname>/ und werden auf /kommunen/index.html verlinkt.
+- Die Seite läuft vorerst unter bodenloscm.github.io/Website/ – Links relativ setzen, keine absoluten Pfade wie /kommunen/.
+- Keine externen Schriften, CDNs, Tracker oder Skripte – alles lokal einbinden (Datenschutz). Schrift: assets/css/fonts.css, Chart.js: assets/js/vendor/.
+- Zentrale Einstellungen (Kontakt-E-Mail, API-Adresse, Upload-Grenzen): assets/js/config.js.
+- Aufrufe an Server-Funktionen nur gemäß API.md im Repo BodenlosCM/Tools.
+- Keine Schlüssel, Passwörter, Interview- oder Kundendaten committen – dieses Repo ist öffentlich.
+- Zielgruppe oft 55+: Schrift ≥ 16 px für Fließtext, Kontrast ≥ 4,5:1, alles per Tastatur bedienbar.
+- Keine Dateiversionen („v7“, „v8“) – Git speichert jede Version.

@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umbau-Konfigurator – Bodenlos</title>
+<meta name="description" content="Erste Kostenschätzung für Ihren Umbau mit Fördermitteln und monatlicher Bilanz – Haus teilen, erweitern, aufstocken oder nachverdichten. Rechnet vollständig in Ihrem Browser.">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#111110; --ink2:#55544f; --ink3:#6b6a64; --ink4:#6b6a64; /* ink3/ink4 abgedunkelt: ≥ 4,5:1 auf Weiß/Creme */
+  --bg:#ffffff; --cream:#f8f2ec; --card:#faf7f2;
+  --border:#e8e5de; --border2:#d5d2ca;
+  --green:#4E7E5B; --green-dark:#2e6b45; --green-text:#3d7a4a;
+  --blue:#2456d6; --blue-bg:#eef3fd;
+  --red:#c8371f; --coral:#e8836a;
+  --roofblue:#2d4fb8;
+  --r:14px; --rs:10px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #2d4fb8;outline-offset:3px}
+button.vcard,button.gcard{font:inherit;color:inherit;text-align:inherit;width:100%}
+button.gcard{text-align:center}
+.cfg-site{display:flex;gap:18px;align-items:baseline}
+.cfg-site a{font-size:14px;color:var(--ink2)}
+.site-top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:22px 24px 0}
+.site-top a{color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-0.02em}
+.site-top a.sub{font-weight:500;font-size:15px;color:var(--ink2)}
+.kfoot{background:var(--ink);color:#e9e7e1;padding:30px 24px;font-size:15px}
+.kfoot-in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kfoot a{color:#fff;margin-left:20px}
+
+/* ═════════ SCREEN 1 — START ═════════ */
+.s-start{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 24px}
+.s-start-in{max-width:1240px;width:100%;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);font-weight:500;margin-bottom:18px}
+.h-start{font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-0.03em;line-height:1.05;margin-bottom:22px}
+.p-start{font-size:16px;color:var(--ink2);max-width:640px;margin:0 auto 56px;line-height:1.65}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:52px;text-align:left}
+@media(max-width:1020px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
+.vcard{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:34px 28px 30px; cursor:pointer;
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+  display:flex; flex-direction:column;
+}
+.vcard:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 14px 34px -18px rgba(0,0,0,.18)}
+.vicon{height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.vname{font-size:19px;font-weight:700;letter-spacing:-0.01em;line-height:1.25;text-align:center;margin-bottom:18px}
+.vlist{font-size:14px;color:var(--ink2);line-height:1.5}
+.vlist div{padding:2.5px 0}
+.start-foot{font-size:15px;color:var(--ink2)}
+.start-foot b{color:var(--ink)}
+
+/* ═════════ SCREEN 2 — CONFIG ═════════ */
+.s-config{display:none}
+.s-config.on{display:block}
+.cfg-grid{display:grid;grid-template-columns:minmax(380px,44%) 1fr;min-height:100vh}
+@media(max-width:900px){.cfg-grid{grid-template-columns:1fr}}
+
+.cfg-left{
+  background:var(--cream);
+  position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column;
+  padding:34px 40px;
+}
+@media(max-width:900px){.cfg-left{position:relative;height:auto;min-height:420px;padding:26px 24px}}
+.cfg-left-top{display:flex;justify-content:space-between;align-items:baseline}
+.brand{font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.backbtn{background:none;border:none;color:var(--ink2);font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.backbtn:hover{color:var(--ink)}
+.cfg-house{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 0}
+.cfg-house svg{width:100%;max-width:420px}
+.cfg-left-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mini-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.big-val{font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-0.02em}
+
+.cfg-right{background:var(--bg);padding:44px clamp(24px,5vw,72px) 80px}
+.cfg-eyebrow{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:6px}
+.cfg-title{font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.02em;margin-bottom:34px}
+
+.sec{padding:26px 0;border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none;padding-top:0}
+.sec-lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:10px}
+.sec-q{font-size:15px;font-weight:500;margin-bottom:18px}
+.sec-help{font-size:12.5px;color:var(--ink3);margin-top:12px;line-height:1.5}
+
+/* slider */
+.sl-wrap{position:relative;padding-top:26px}
+.sl-val{position:absolute;top:0;right:0;font-size:15px;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--border2);border-radius:1px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);cursor:pointer;transition:transform .1s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]:disabled::-webkit-slider-thumb{background:var(--ink3);cursor:default}
+input[type=range]:disabled{cursor:default}
+
+/* seg pills */
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{
+  padding:11px 26px;border-radius:10px;border:1px solid var(--border2);
+  background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;
+  transition:all .13s;flex:1;min-width:100px;text-align:center;
+}
+.pill:hover{border-color:var(--ink3)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:disabled{opacity:.38;cursor:default;background:#f2f0ec;color:var(--ink3)}
+.pill:disabled:hover{border-color:var(--border2)}
+
+/* toggle rows */
+.trow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
+.trow-l{font-size:15px}
+.tog-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.tog-state{font-size:14px;font-weight:600;min-width:32px;text-align:right}
+.tog{position:relative;width:46px;height:26px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0}
+.tog-track{position:absolute;inset:0;border-radius:13px;background:var(--border2);cursor:pointer;transition:background .18s}
+.tog-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.tog input:checked+.tog-track{background:var(--ink)}
+.tog input:checked+.tog-track::after{transform:translateX(20px)}
+
+/* stepper rows */
+.srow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0}
+.srow-l{font-size:14.5px;display:flex;gap:10px}
+.srow-l::before{content:'•';color:var(--ink3)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stp{width:26px;height:26px;border-radius:50%;border:1px solid var(--border2);background:#fff;color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;padding:0}
+.stp:hover{border-color:var(--ink)}
+.stp-val{font-size:15px;font-weight:700;min-width:16px;text-align:center}
+
+/* grundriss cards */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px;margin:0 auto}
+@media(max-width:520px){.gcards{grid-template-columns:1fr}}
+.gcard{
+  border:1px solid var(--border);border-radius:16px;background:#fff;
+  padding:20px 16px 18px;cursor:pointer;text-align:center;
+  transition:all .14s;box-shadow:0 2px 10px -6px rgba(0,0,0,.08);
+}
+.gcard:hover{border-color:var(--ink3)}
+.gcard.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gcard-t{font-size:15px;font-weight:700;margin-bottom:12px}
+.gcard svg{margin:0 auto 12px;display:block}
+.gcard-d{font-size:13px;line-height:1.45;color:var(--ink3)}
+.gcard.on .gcard-d{color:rgba(255,255,255,.85)}
+
+.cta-wrap{padding-top:36px;display:flex;justify-content:center}
+.cta{
+  background:var(--ink);color:#fff;border:none;border-radius:10px;
+  padding:16px 32px;font-size:15px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:14px;transition:transform .13s,background .13s;
+}
+.cta:hover{background:#000;transform:translateY(-1px)}
+
+/* ═════════ SCREEN 3 — SUMMARY ═════════ */
+.s-sum{display:none;padding:52px 24px 90px}
+.s-sum.on{display:block}
+.sum-wrap{max-width:1180px;margin:0 auto}
+.sum-head{text-align:center;margin-bottom:44px}
+.sum-title{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-0.025em;margin-top:8px}
+.sum-back{background:none;border:none;color:var(--ink2);font-size:14px;cursor:pointer;margin-bottom:24px;display:inline-flex;gap:8px}
+.sum-back:hover{color:var(--ink)}
+
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.sum-grid{grid-template-columns:1fr}}
+.sum-col{display:flex;flex-direction:column;gap:20px}
+
+.scard{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:26px 28px}
+.scard-t{font-size:19px;font-weight:700;letter-spacing:-0.01em;margin-bottom:18px}
+
+/* hero */
+.hero{background:var(--cream);border:none;text-align:center;padding:38px 28px 34px}
+.hero svg{width:200px;margin:0 auto 24px;display:block}
+.hero-price{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-0.02em}
+.hero-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:8px;line-height:1.7}
+.split-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.split-row{grid-template-columns:1fr}}
+.split-tile{border-radius:12px;padding:18px 16px;text-align:center}
+.split-tile.nf{background:#f2f0eb}
+.split-tile.ff{background:var(--blue-bg)}
+.st-lbl{font-size:13px;font-weight:700;margin-bottom:6px}
+.split-tile.ff .st-lbl{color:var(--blue)}
+.st-val{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.split-tile.ff .st-val{color:var(--blue)}
+
+/* kostenliste */
+.krow{display:flex;justify-content:space-between;gap:14px;padding:6.5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.krow:last-child{border-bottom:none}
+.krow .kn{color:var(--ink2)}
+.krow .kv{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* förder */
+.foerd{background:var(--blue-bg);border-color:#d7e2f8}
+.foerd .scard-t{color:var(--blue)}
+.frow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #d7e2f8;align-items:flex-start}
+.frow:last-of-type{border-bottom:none}
+.fn{font-size:13.5px;font-weight:600}
+.fsub{font-size:11.5px;color:var(--ink3);margin-top:2px;line-height:1.45}
+.fv{font-size:13.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:5px;margin-left:7px;vertical-align:1px}
+.b-blue{background:#d3ddf4;color:var(--blue)}
+.b-green{background:#d8e8d4;color:var(--green-dark)}
+.b-gray{background:#e4e1da;color:var(--ink2)}
+.ftotal{display:flex;justify-content:space-between;padding:12px 0 2px;font-size:14px;font-weight:700}
+.ftotal.first{border-top:1px solid #c6d4f2;margin-top:8px}
+
+/* chart */
+.chart-wrap{position:relative;width:100%;height:230px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:10px}
+.ld{width:14px;height:3px;border-radius:1px;display:inline-block;margin-right:5px;vertical-align:middle}
+
+/* miete */
+.plzrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.plzfield{background:#f2f0eb;border:none;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:14px;width:96px;outline:none;text-align:center;color:var(--ink)}
+.plzfield::placeholder{color:var(--ink3)}
+.plzfield:focus{outline:2px solid var(--ink)}
+.plz-arrow{font-size:18px;color:var(--ink2)}
+.plz-out{background:#f2f0eb;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;min-width:76px;text-align:center}
+.plz-note{font-size:13px;color:var(--ink3)}
+.man-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.man-lbl{font-size:14px}
+.man-val{font-size:15px;font-weight:700}
+
+/* nebenkosten */
+.nkrow{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+.nk-lbl{font-size:14px}
+.nk-pill{background:#f2f0eb;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.nk-btn{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px -4px rgba(0,0,0,.1);display:inline-flex;gap:8px;align-items:center}
+.nk-btn:hover{border-color:var(--ink3)}
+.nk-input-row{display:none;margin:12px 0 4px;gap:10px;align-items:center}
+.nk-input-row.on{display:flex}
+.nk-input{border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:14px;width:120px;outline:none}
+.nk-ersp{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:14px}
+.nk-ersp-lbl{font-size:14px;font-weight:600}
+.nk-ersp-val{background:#e3efdf;color:var(--green-dark);border-radius:8px;padding:7px 16px;font-size:15px;font-weight:700}
+.nk-foot{font-size:10.5px;color:var(--ink3);text-align:right;margin-top:5px}
+
+/* fin params */
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+@media(max-width:520px){.fp-grid{grid-template-columns:1fr}}
+.fp-item .fp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.fp-lbl{font-size:14px}
+.fp-val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.fp-val.red{color:var(--red)}
+
+/* struktur */
+.fs-tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:480px){.fs-tiles{grid-template-columns:1fr}}
+.fs-tile{background:#f2f0eb;border-radius:10px;padding:16px 14px}
+.fs-tl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.fs-tv{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.fs-tile.g .fs-tv{color:var(--green-dark)}
+.fs-tile.b .fs-tv{color:var(--blue)}
+.fsr{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.fsr-n{font-size:13.5px;font-weight:500}
+.fsr-s{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.fsr-v{font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fsr.total{border-bottom:none;padding-top:14px}
+.fsr.total .fsr-n{font-weight:700;font-size:14.5px}
+.fsr.total .fsr-v{font-size:15px}
+
+/* monatlich */
+.mrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.mrow-n{font-size:13.5px;font-weight:500}
+.mrow-s{font-size:11px;color:var(--ink3);margin-top:2px}
+.mrow-v{font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow-v.neg{color:var(--red)}
+.mrow-v.pos{color:var(--green-dark)}
+.mrow.sum{background:transparent}
+.mrow.sum .mrow-n{font-weight:700}
+.ueber{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:20px 0 4px;flex-wrap:wrap}
+.ue-t{font-size:19px;font-weight:700;color:var(--green-text)}
+.ue-s{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.ue-v{font-size:19px;font-weight:700;color:var(--green-text);text-align:right}
+.ue-vs{font-size:10.5px;color:var(--ink3);font-weight:400}
+.ue-t.neg,.ue-v.neg{color:var(--red)}
+.deck{margin-top:14px}
+.deck-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.deck-pct{font-weight:700;color:var(--green-text)}
+.deck-bar{height:9px;border-radius:5px;background:#eeece6;overflow:hidden}
+.deck-fill{height:100%;border-radius:5px;background:var(--green);transition:width .4s}
+
+/* final cta */
+.final-cta{
+  background:var(--ink);color:#fff;border-radius:22px;
+  padding:56px 40px;margin-top:34px;text-align:center;
+}
+.fc-t{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-0.02em;margin-bottom:16px}
+.fc-p{font-size:16px;color:rgba(255,255,255,.85);max-width:640px;margin:0 auto 30px;line-height:1.65}
+.fc-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.fc-btn{background:#fff;color:var(--ink);border:none;border-radius:10px;padding:14px 28px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:12px;align-items:center;transition:transform .13s}
+.fc-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.fc-btn:hover{transform:translateY(-1px)}
+
+.hinweis{font-size:15px;color:var(--ink2);line-height:1.65;margin-top:26px;padding:0 12px}
+.hinweis b{color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<!-- ══════════ SVG DEFS (Texturen) ══════════ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0" result="a"/>
+      <feComposite in="a" in2="SourceGraphic" operator="in" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ══════════ SCREEN 1 — START ══════════ -->
+<div id="scr-start-wrap">
+<div class="site-top">
+  <a href="../../" aria-label="Bodenlos – zur Startseite">Bodenlos</a>
+  <a class="sub" href="../">⟵&nbsp; Für Hausbesitzer</a>
+</div>
+<div class="s-start" id="scr-start">
+  <div class="s-start-in">
+    <div class="eyebrow">Plausibilitätscheck — DIN 276 / BKI 2024</div>
+    <h1 class="h-start">Was möchten Sie verändern?</h1>
+    <p class="p-start">Wählen Sie die Maßnahme, die Ihrem Vorhaben am nächsten kommt. In wenigen Schritten erhalten Sie eine erste Kostenschätzung mit Fördermittel- und Wirtschaftlichkeitsrechnung.</p>
+
+    <div class="vgrid">
+      <button type="button" class="vcard" onclick="startConfig('koop')">
+        <div class="vicon">
+          <svg width="104" height="104" viewBox="0 0 104 104"><polygon points="52,10 84,44 84,58 20,58 20,44" fill="#4E7E5B"/><rect x="20" y="58" width="64" height="30" fill="#111110"/></svg>
+        </div>
+        <div class="vname">Kooperatives<br>Wohnen</div>
+        <div class="vlist">
+          <div>+ Barrierefreier Umbau</div>
+          <div>+ Ergänzung von Küche/Bad</div>
+          <div>+ Kleine Grundrissanpassungen</div>
+        </div>
+      </button>
+      <button type="button" class="vcard" onclick="startConfig('teilen')">
+        <div class="vicon">
+          <svg width="104" height="104" viewBox="0 0 104 104"><polygon points="52,6 86,42 86,54 18,54 18,42" fill="#4E7E5B"/><rect x="18" y="56" width="68" height="32" fill="#111110"/></svg>
+        </div>
+        <div class="vname">Haus in zwei<br>Wohnungen teilen</div>
+        <div class="vlist">
+          <div>+ Umbau zu zwei Wohneinheiten</div>
+          <div>+ Barrierefreier Umbau</div>
+          <div>+ Anpassung der Erschließung</div>
+        </div>
+      </button>
+      <button type="button" class="vcard" onclick="startConfig('erweitern')">
+        <div class="vicon">
+          <svg width="104" height="104" viewBox="0 0 104 104"><rect x="22" y="18" width="60" height="34" fill="#4E7E5B"/><rect x="22" y="58" width="60" height="30" fill="#111110"/></svg>
+        </div>
+        <div class="vname">Haus erweitern<br>oder aufstocken</div>
+        <div class="vlist">
+          <div>+ Anbau weiterer Wohneinheite(n)</div>
+          <div>+ Barrierefreier Umbau</div>
+          <div>+ Anpassung der Erschließung</div>
+        </div>
+      </button>
+      <button type="button" class="vcard" onclick="startConfig('nachverdichten')">
+        <div class="vicon">
+          <svg width="112" height="104" viewBox="0 0 112 104"><polygon points="34,22 58,46 58,88 10,88 10,46" fill="#111110"/><rect x="70" y="34" width="32" height="54" fill="#4E7E5B"/></svg>
+        </div>
+        <div class="vname">Grundstück<br>nachverdichten</div>
+        <div class="vlist">
+          <div>+ Neues Gebäude auf bestehendem Grundstück</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="start-foot">Dauer: ca. 2 Minuten · <b>Keine Anmeldung erforderlich</b> · Ihre Angaben bleiben in Ihrem Browser</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ SCREEN 2 — CONFIG ══════════ -->
+<div class="s-config" id="scr-config">
+  <div class="cfg-grid">
+    <div class="cfg-left">
+      <div class="cfg-left-top">
+        <div class="cfg-site"><a class="brand" href="../../" style="color:inherit;text-decoration:none">Bodenlos</a><span class="brand" style="font-weight:500;color:var(--ink2)">Umbau-Konfigurator</span></div>
+        <button class="backbtn" onclick="goStart()">⟵&nbsp; Zurück</button>
+      </div>
+      <div class="cfg-house">
+        <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" aria-label="Haus-Illustration">
+          <g filter="url(#grain)">
+            <ellipse cx="185" cy="86" rx="52" ry="34" fill="#c7c5c0"/>
+            <ellipse cx="240" cy="70" rx="40" ry="27" fill="#c7c5c0"/>
+            <ellipse cx="140" cy="72" rx="34" ry="24" fill="#c7c5c0"/>
+          </g>
+          <g filter="url(#grain)"><rect x="150" y="118" width="34" height="66" fill="#e8836a"/></g>
+          <g filter="url(#grain)"><polygon points="70,318 70,206 128,148 128,318" fill="#4E7E5B"/></g>
+          <g filter="url(#grain)"><polygon points="128,206 310,222 310,318 128,318" fill="#b9b7b2"/></g>
+          <g filter="url(#grain)"><polygon points="120,146 316,164 344,222 306,222 128,206 96,206" fill="#2d4fb8"/></g>
+          <g filter="url(#grain)">
+            <rect x="158" y="244" width="30" height="30" fill="#efedea"/>
+            <rect x="252" y="250" width="30" height="30" fill="#efedea"/>
+          </g>
+          <g filter="url(#grain)"><rect x="206" y="264" width="30" height="54" fill="#e8836a"/></g>
+        </svg>
+      </div>
+      <div class="cfg-left-bottom">
+        <div>
+          <div class="mini-lbl">Geschätzte Gesamtkosten</div>
+          <div class="big-val" id="live-price">—</div>
+        </div>
+        <div style="text-align:right">
+          <div class="mini-lbl">Fläche</div>
+          <div class="big-val" id="live-area">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg-right">
+      <div class="cfg-eyebrow">Konfiguration</div>
+      <div class="cfg-title" id="cfg-title">—</div>
+      <div id="cfg-body"><!-- dynamisch --></div>
+      <div class="cta-wrap">
+        <button class="cta" onclick="goSummary()">Konfiguration abschließen <span>⟶</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SCREEN 3 — SUMMARY ══════════ -->
+<div class="s-sum" id="scr-sum">
+  <div class="sum-wrap">
+    <button class="sum-back" onclick="goConfig()">⟵&nbsp; Zur Konfiguration zurück</button>
+    <div class="sum-head">
+      <div class="eyebrow">Plausibilitätscheck nach DIN 276 / BKI 2024 · Bandbreite ± 25–30 %</div>
+      <h1 class="sum-title" id="sum-title">—</h1>
+    </div>
+
+    <div class="sum-grid">
+      <!-- LINKE SPALTE -->
+      <div class="sum-col">
+        <div class="scard hero">
+          <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#grain)">
+              <ellipse cx="185" cy="86" rx="52" ry="34" fill="#c7c5c0"/>
+              <ellipse cx="240" cy="70" rx="40" ry="27" fill="#c7c5c0"/>
+              <ellipse cx="140" cy="72" rx="34" ry="24" fill="#c7c5c0"/>
+            </g>
+            <g filter="url(#grain)"><rect x="150" y="118" width="34" height="66" fill="#e8836a"/></g>
+            <g filter="url(#grain)"><polygon points="70,318 70,206 128,148 128,318" fill="#4E7E5B"/></g>
+            <g filter="url(#grain)"><polygon points="128,206 310,222 310,318 128,318" fill="#b9b7b2"/></g>
+            <g filter="url(#grain)"><polygon points="120,146 316,164 344,222 306,222 128,206 96,206" fill="#2d4fb8"/></g>
+            <g filter="url(#grain)">
+              <rect x="158" y="244" width="30" height="30" fill="#efedea"/>
+              <rect x="252" y="250" width="30" height="30" fill="#efedea"/>
+            </g>
+            <g filter="url(#grain)"><rect x="206" y="264" width="30" height="54" fill="#e8836a"/></g>
+          </svg>
+          <div class="hero-price" id="sum-price">—</div>
+          <div class="hero-sub" id="sum-price-sub">Geschätzte Gesamtkosten (inkl. Nebenkosten)<br>± 25–30 % · Preisbasis 2025 · Bayern / Süddeutschland</div>
+        </div>
+
+        <div class="split-row">
+          <div class="split-tile nf">
+            <div class="st-lbl">Nicht Förderfähig</div>
+            <div class="st-val" id="tile-nf">—</div>
+          </div>
+          <div class="split-tile ff">
+            <div class="st-lbl">Potenziell Förderfähig</div>
+            <div class="st-val" id="tile-ff">—</div>
+          </div>
+        </div>
+
+        <div class="scard">
+          <div class="scard-t">Kostenpositionen</div>
+          <div id="kliste"></div>
+        </div>
+
+        <div class="scard foerd">
+          <div class="scard-t">Fördermittel-Analyse</div>
+          <div id="foerd-rows"></div>
+          <div class="ftotal first"><span>Zuschüsse gesamt (nicht rückzahlbar)</span><span style="color:var(--green-dark)" id="f-zu">—</span></div>
+          <div class="ftotal"><span>KfW-Förderdarlehen (zinsgünstig)</span><span style="color:var(--blue)" id="f-darl">—</span></div>
+        </div>
+
+        <div class="scard" id="chart-card" style="display:none">
+          <div class="mini-lbl" style="margin-bottom:14px">Kapitalbindung über 20 Jahre</div>
+          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+          <div class="legend">
+            <span><span class="ld" style="background:#E24B4A"></span>Restschuld</span>
+            <span><span class="ld" style="background:#4E7E5B"></span>Kum. Mieteinnahmen</span>
+            <span><span class="ld" style="background:#b9d2f2;height:9px;border-radius:2px"></span>Nettoinvestition (EK − kum. Miete)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECHTE SPALTE -->
+      <div class="sum-col">
+        <div class="scard" id="miete-card">
+          <div class="scard-t">Miete</div>
+          <div class="plzrow">
+            <input type="text" class="plzfield" id="plz" placeholder="PLZ" maxlength="5" inputmode="numeric" oninput="onPlz()">
+            <span class="plz-arrow">⟶</span>
+            <span class="plz-out" id="plz-out">— €</span>
+            <span class="plz-note">Mietpreis pro m²</span>
+          </div>
+          <div class="man-row">
+            <span class="man-lbl">Oder manuell anpassen</span>
+            <span class="man-val" id="miete-val">16,0 €/m²</span>
+          </div>
+          <input type="range" id="miete" min="8" max="28" step="0.5" value="16" oninput="update()">
+        </div>
+
+        <div class="scard" id="nk-card">
+          <div class="scard-t">Nebenkosten</div>
+          <div class="nkrow">
+            <span class="nk-lbl">Durchschnittliche Betriebskosten pro Jahr</span>
+            <span class="nk-pill" id="nk-est">—</span>
+          </div>
+          <button class="nk-btn" onclick="toggleNkInput()">+ &nbsp;Verwenden Sie Ihre Betriebskosten</button>
+          <div class="nk-input-row" id="nk-input-row">
+            <span style="font-size:13px;color:var(--ink2)">Ihre Betriebskosten p. a.:</span>
+            <input type="number" class="nk-input" id="nk-custom" placeholder="6500" oninput="update()">
+            <span style="font-size:13px;color:var(--ink2)">€</span>
+          </div>
+          <div class="nk-ersp">
+            <span class="nk-ersp-lbl">Geschätzte Ersparnis pro Monat:</span>
+            <span class="nk-ersp-val" id="nk-ersp">—</span>
+          </div>
+          <div class="nk-foot">Summe umlagefähig (§ 2 BetrKV)</div>
+        </div>
+
+        <div class="scard" id="fp-card">
+          <div class="scard-t">Finanzierungsparameter</div>
+          <div class="fp-grid">
+            <div class="fp-item">
+              <div class="fp-top"><span class="fp-lbl">Zu Finanzieren</span><span class="fp-val" id="fp-fin">—</span></div>
+              <input type="range" id="fin-display" min="0" max="300000" value="0" disabled>
+            </div>
+            <div class="fp-item">
+              <div class="fp-top"><span class="fp-lbl">Eigenkapital</span><span class="fp-val red" id="fp-ek-val">20.000 €</span></div>
+              <input type="range" id="fp-ek" min="0" max="200000" step="5000" value="20000" oninput="update()">
+            </div>
+            <div class="fp-item">
+              <div class="fp-top"><span class="fp-lbl">Laufzeit Bankdarlehen</span><span class="fp-val" id="fp-lz-val">20 Jahre</span></div>
+              <input type="range" id="fp-lz" min="10" max="30" step="5" value="20" oninput="update()">
+            </div>
+            <div class="fp-item">
+              <div class="fp-top"><span class="fp-lbl">Zinssatz Bankdarlehen</span><span class="fp-val" id="fp-zins-val">3.8 %</span></div>
+              <input type="range" id="fp-zins" min="25" max="55" step="1" value="38" oninput="update()">
+            </div>
+          </div>
+        </div>
+
+        <div class="scard" id="fs-card">
+          <div class="scard-t">Finanzierungsstruktur</div>
+          <div class="fs-tiles">
+            <div class="fs-tile"><div class="fs-tl">Eigenkapital</div><div class="fs-tv" id="fs-ek">—</div></div>
+            <div class="fs-tile g"><div class="fs-tl">Zuschüsse</div><div class="fs-tv" id="fs-zu">—</div></div>
+            <div class="fs-tile b"><div class="fs-tl">Zu Finanzieren</div><div class="fs-tv" id="fs-fin">—</div></div>
+          </div>
+          <div class="fsr">
+            <div><div class="fsr-n">KfW 159 – Förderdarlehen</div><div class="fsr-s">1,15 % eff. · 10 Jahre · Annuität</div></div>
+            <span class="fsr-v" style="color:var(--blue)" id="fs-kfw">—</span>
+          </div>
+          <div class="fsr">
+            <div><div class="fsr-n">Bankdarlehen (Annuitätendarlehen)</div><div class="fsr-s" id="fs-bank-sub">3,8 % eff. · 20 J. · Annuität</div></div>
+            <span class="fsr-v" id="fs-bank">—</span>
+          </div>
+          <div class="fsr total">
+            <div class="fsr-n">Gesamtdarlehen</div>
+            <span class="fsr-v" id="fs-total">—</span>
+          </div>
+        </div>
+
+        <div class="scard" id="mb-card">
+          <div class="scard-t">Monatliche Belastung &amp; Bilanz</div>
+          <div class="mrow"><div><div class="mrow-n">Rate KfW 159</div><div class="mrow-s">Zins + Tilgung p. m.</div></div><span class="mrow-v neg" id="mb-kfw">—</span></div>
+          <div class="mrow"><div><div class="mrow-n">Rate Bankdarlehen</div><div class="mrow-s">Annuität p. m.</div></div><span class="mrow-v neg" id="mb-bank">—</span></div>
+          <div class="mrow"><div><div class="mrow-n">Rücklage / Instandhaltung</div><div class="mrow-s">~ 1 €/m² neue Einheit p. m.</div></div><span class="mrow-v neg" id="mb-rueck">—</span></div>
+          <div class="mrow sum"><div><div class="mrow-n">Gesamtbelastung p. m.</div></div><span class="mrow-v neg" id="mb-ges">—</span></div>
+          <div class="mrow"><div><div class="mrow-n">Mieteinnahmen</div><div class="mrow-s" id="mb-miete-sub">Kaltmiete</div></div><span class="mrow-v pos" id="mb-miete">—</span></div>
+          <div class="mrow" style="border-bottom:none"><div><div class="mrow-n">Eingesparte Betriebskosten</div><div class="mrow-s" id="mb-bk-sub">Umlage + Dämmwirkung</div></div><span class="mrow-v pos" id="mb-bk">—</span></div>
+          <div class="ueber">
+            <div><div class="ue-t" id="ue-t">Monatlicher Überschuss</div><div class="ue-s" id="ue-s">Die Maßnahme trägt sich weitgehend selbst</div></div>
+            <div><div class="ue-v" id="ue-v">—</div><div class="ue-vs">(Monatlicher Überschuss nach allen Kosten)</div></div>
+          </div>
+          <div class="deck">
+            <div class="deck-meta"><span>Deckungsgrad (Miete + Einsparung / Belastung)</span><span class="deck-pct" id="deck-pct">—</span></div>
+            <div class="deck-bar"><div class="deck-fill" id="deck-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <div class="fc-t">Bereit für den nächsten Schritt?</div>
+      <div class="fc-p">Fragen Sie einen Haus-Check an: Schicken Sie uns Grundrisse und Fotos, Ihre Konfiguration wird automatisch mitgeschickt. Oder vereinbaren Sie einen Beratungstermin per E-Mail.</div>
+      <div class="fc-row">
+        <button type="button" class="fc-btn" onclick="zumHausCheck()">Haus-Check anfragen <span aria-hidden="true">⟶</span></button>
+        <a class="fc-btn ghost" id="mail-termin" href="#" style="text-decoration:none">Beratungstermin vereinbaren</a>
+        <!-- „Voll-Konfigurator“ ausgeblendet, solange es ihn nicht gibt (docs/uebergabe.md, Abschnitt 4) -->
+      </div>
+    </div>
+
+    <div class="hinweis">
+      <b>Hinweis:</b> Diese Schätzung dient als erste grobe Orientierung und ersetzt keine Fachplanung. Abweichungen von ± 25–30 % sind typisch. Fördermittel (KfW, BEG, BAFA) hängen von Haushaltseinkommen, Energiestandard und weiteren Faktoren ab. Steuerliche Effekte (AfA, Werbungskosten) sind nicht berücksichtigt.
+    </div>
+  </div>
+</div>
+
+<footer class="kfoot">
+  <div class="kfoot-in">
+    <span>© Bodenlos</span>
+    <nav aria-label="Rechtliches"><a href="../../impressum/">Impressum</a><a href="../../datenschutz/">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<script src="../../assets/js/vendor/chart-4.4.1.umd.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script>
+/* ═════════════════════ STATE ═════════════════════ */
+const S = {
+  variant: null,
+  flaeche: 80,
+  standard: 1,                        // 0 einfach / 1 mittel / 2 gehoben
+  // Erschließung
+  sepEingang: true,
+  treppeChange: false,
+  treppeArt: 1,                       // 0 bestehende umbauen / 1 neue Außentreppe
+  eingangBF: true,                    // kooperativ: barrierefreier Hauseingang
+  // Wohneinheiten (Stepper)
+  we1: { zBad:0, bfBad:1, zK:0, uK:0 },
+  we2: { zBad:1, bfBad:0, zK:1, uK:0 },
+  wk:  { zBad:0, bfBad:1, zK:0, uK:1 },   // kooperativ
+  wn:  { zBad:1, bfBad:0, zK:1, uK:0 },   // erweitern (neue Einheit)
+  // Erweitern
+  erwArt: 'dach',                     // dach / anbau / aufstockung
+  dachGedaemmt: false,
+  einheit: true,
+  // Nachverdichten
+  bauweise: 'holz',                   // massiv / holz
+  keller: false,
+  anschluss: 'bestand',               // bestand / neu
+  nvBad: 0,
+  // Grundriss
+  grundriss: 1,                       // 0 keine / 1 geringe / 2 mittel / 3 viele
+  // Finanzen
+  nkCustom: null,
+};
+
+const VTITLES = {
+  koop: 'Kooperatives Wohnen',
+  teilen: 'Haus in zwei Wohnungen teilen',
+  erweitern: 'Haus erweitern oder aufstocken',
+  nachverdichten: 'Grundstück nachverdichten',
+};
+const FLDEFAULT = { koop:30, teilen:80, erweitern:60, nachverdichten:60 };
+const FLRANGE   = { koop:[10,60], teilen:[40,140], erweitern:[20,120], nachverdichten:[30,120] };
+const FLQUESTION = {
+  koop: 'Wie viel Fläche möchten Sie künftig zur Vermietung anbieten (Zimmer inkl. anteiliger Gemeinschaftsflächen)?',
+  teilen: 'Wie viel Fläche in Ihrem Haus möchten Sie umbauen und vermieten?',
+  erweitern: 'Wie viel neue Wohnfläche soll entstehen?',
+  nachverdichten: 'Wie groß soll das neue Gebäude werden (Wohnfläche)?',
+};
+
+let chart = null;
+
+/* ═════════════════════ HELPERS ═════════════════════ */
+const fmtE = n => Math.round(n).toLocaleString('de-DE') + ' €';
+const fmtK = n => (Math.round(n/500)*500).toLocaleString('de-DE') + ' €';
+const $ = id => document.getElementById(id);
+function annRate(p,r,y){ if(p<=0) return 0; const m=r/12,n=y*12; if(m===0) return p/n; return p*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1); }
+
+const plzMap={'8':18,'80':18,'81':17.2,'82':16,'83':15,'84':14,'85':16,'86':14,'87':13,'88':12,'89':16,'9':13,'90':14,'91':13,'92':12,'93':12,'94':11,'95':11,'96':12,'97':12,'98':11,'99':11,'1':14,'10':18,'11':17,'12':16,'13':15,'14':14,'15':12,'16':11,'17':11,'18':11,'19':11,'2':13,'20':14,'21':13,'22':14,'23':12,'24':12,'25':12,'26':11,'27':11,'28':12,'29':11,'3':12,'30':13,'31':12,'32':11,'33':12,'34':11,'35':11,'36':11,'37':11,'38':11,'39':10,'4':12,'40':13,'41':12,'42':12,'43':11,'44':12,'45':11,'46':11,'47':11,'48':11,'49':11,'5':13,'50':14,'51':13,'52':13,'53':13,'54':11,'55':12,'56':11,'57':11,'58':12,'59':11,'6':12,'60':16,'61':15,'62':13,'63':13,'64':14,'65':15,'66':12,'67':12,'68':13,'69':14,'7':13,'70':15,'71':14,'72':13,'73':13,'74':13,'75':14,'76':14,'77':12,'78':12,'79':14};
+
+function onPlz(){
+  const v = $('plz').value.trim();
+  let rate = null;
+  for(let i=Math.min(v.length,5); i>=1; i--){ const k=v.slice(0,i); if(plzMap[k]){ rate=plzMap[k]; break; } }
+  if(rate){ $('miete').value = rate; $('plz-out').textContent = rate.toLocaleString('de-DE',{minimumFractionDigits:1}) + ' €'; }
+  update();
+}
+function toggleNkInput(){ $('nk-input-row').classList.toggle('on'); }
+
+/* ═════════════════════ ROUTING ═════════════════════ */
+function startConfig(v){
+  S.variant = v;
+  S.flaeche = FLDEFAULT[v];
+  // sinnvolle Defaults je Variante
+  if(v==='teilen'){ S.sepEingang=true; S.treppeChange=false; S.grundriss=1; }
+  if(v==='koop'){ S.eingangBF=true; S.grundriss=1; }
+  if(v==='erweitern'){ S.erwArt='dach'; S.einheit=true; S.sepEingang=false; S.treppeChange=true; S.treppeArt=0; S.dachGedaemmt=false; S.grundriss=1; }
+  if(v==='nachverdichten'){ S.bauweise='holz'; S.keller=false; S.anschluss='bestand'; S.nvBad=0; }
+  $('cfg-title').textContent = VTITLES[v];
+  $('scr-start-wrap').style.display='none';
+  $('scr-config').classList.add('on');
+  $('scr-sum').classList.remove('on');
+  renderPanel();
+  update();
+  window.scrollTo(0,0);
+}
+function goStart(){
+  $('scr-config').classList.remove('on');
+  $('scr-sum').classList.remove('on');
+  $('scr-start-wrap').style.display='block';
+  window.scrollTo(0,0);
+}
+function goConfig(){
+  $('scr-sum').classList.remove('on');
+  $('scr-config').classList.add('on');
+  window.scrollTo(0,0);
+}
+function goSummary(){
+  $('scr-config').classList.remove('on');
+  $('scr-sum').classList.add('on');
+  $('sum-title').textContent = VTITLES[S.variant];
+  update();
+  window.scrollTo(0,0);
+}
+
+/* ═════════════════════ PANEL RENDERING ═════════════════════ */
+function stepperRow(label, path){
+  const val = getPath(path);
+  return `<div class="srow">
+    <span class="srow-l">${label}</span>
+    <div class="stepper">
+      <button class="stp" onclick="stepPath('${path}',-1)">−</button>
+      <span class="stp-val" id="stp-${path.replace('.','-')}">${val}</span>
+      <button class="stp" onclick="stepPath('${path}',1)">+</button>
+    </div>
+  </div>`;
+}
+function getPath(p){ const [a,b]=p.split('.'); return S[a][b]; }
+function stepPath(p,d){
+  const [a,b]=p.split('.');
+  S[a][b]=Math.max(0,Math.min(3,S[a][b]+d));
+  $('stp-'+p.replace('.','-')).textContent=S[a][b];
+  update();
+}
+
+function weBlock(title, path, frage){
+  return `<div class="sec">
+    <div class="sec-lbl">${title}</div>
+    <div class="sec-q">${frage}</div>
+    ${stepperRow('Zusätzliche Badezimmer', path+'.zBad')}
+    ${stepperRow('Barrierefreier Umbau Badezimmer', path+'.bfBad')}
+    ${stepperRow('Zusätzliche Küche', path+'.zK')}
+    ${stepperRow('Umbau Küche (Küchengeräte bereits vorhanden)', path+'.uK')}
+  </div>`;
+}
+
+function gIcon(type, sel){
+  const c = sel ? '#fff' : '#111110';
+  const base = `<rect x="4" y="4" width="76" height="52" rx="3" fill="none" stroke="${c}" stroke-width="5"/>`;
+  let inner = '';
+  if(type===0) inner = `<line x1="34" y1="4" x2="34" y2="56" stroke="${c}" stroke-width="4"/><line x1="34" y1="30" x2="80" y2="30" stroke="${c}" stroke-width="4"/><line x1="57" y1="30" x2="57" y2="56" stroke="${c}" stroke-width="4"/>`;
+  if(type===1) inner = `<line x1="34" y1="4" x2="34" y2="56" stroke="${c}" stroke-width="4"/><line x1="34" y1="30" x2="80" y2="30" stroke="#e0b100" stroke-width="4"/><line x1="4" y1="22" x2="34" y2="22" stroke="#d9442b" stroke-width="4"/>`;
+  if(type===2) inner = `<line x1="34" y1="4" x2="34" y2="56" stroke="${c}" stroke-width="4"/><line x1="34" y1="30" x2="80" y2="30" stroke="#d9442b" stroke-width="4"/><line x1="57" y1="30" x2="57" y2="56" stroke="#e0b100" stroke-width="4"/><line x1="4" y1="22" x2="34" y2="22" stroke="#e0b100" stroke-width="4"/>`;
+  if(type===3) inner = `<line x1="40" y1="4" x2="40" y2="56" stroke="#e0b100" stroke-width="6"/><line x1="4" y1="30" x2="80" y2="30" stroke="#e0b100" stroke-width="6"/><line x1="60" y1="4" x2="60" y2="56" stroke="#d9442b" stroke-width="4"/>`;
+  return `<svg width="84" height="60" viewBox="0 0 84 60">${base}${inner}</svg>`;
+}
+
+function grundrissBlock(options){
+  const data = [
+    {t:'Keine', d:'Die Raumaufteilung bleibt unverändert'},
+    {t:'Geringe', d:'Wenige, nichttragende Wände herausnehmen oder ergänzen'},
+    {t:'Mittel', d:'Einige, nichttragende Wände herausnehmen oder ergänzen'},
+    {t:'Viele', d:'Tiefe Eingriffe in die Tragstruktur'},
+  ];
+  const cards = options.map(i=>{
+    const sel = S.grundriss===i;
+    return `<button type="button" class="gcard ${sel?'on':''}" aria-pressed="${sel}" onclick="setGrundriss(${i})">
+      <div class="gcard-t">${data[i].t}</div>
+      ${gIcon(i, sel)}
+      <div class="gcard-d">${data[i].d}</div>
+    </button>`;
+  }).join('');
+  return `<div class="sec">
+    <div class="sec-lbl">Grundrissanpassungen</div>
+    <div class="sec-q">Gehen Sie davon aus, dass Anpassungen in der Raumaufteilung nötig sind?</div>
+    <div class="gcards">${cards}</div>
+    <div class="sec-help" style="text-align:center">Bei tiefen Eingriffen in die Tragstruktur ist ein Statiker erforderlich (in „Viele" enthalten).</div>
+  </div>`;
+}
+function setGrundriss(i){ S.grundriss=i; renderPanel(); update(); }
+
+function togRow(frage, key, invertLabel=false){
+  const on = S[key];
+  return `<div class="trow">
+    <span class="trow-l">${frage}</span>
+    <div class="tog-wrap">
+      <span class="tog-state">${on?'Ja':'Nein'}</span>
+      <label class="tog"><input type="checkbox" ${on?'checked':''} onchange="setBool('${key}',this.checked)"><span class="tog-track"></span></label>
+    </div>
+  </div>`;
+}
+function setBool(key,val){
+  S[key]=val;
+  // strukturelle Re-Renders
+  if(['treppeChange','einheit'].includes(key)) renderPanel();
+  else {
+    // Nur Toggle-Zustandstext aktualisieren -> einfacher: re-render
+    renderPanel();
+  }
+  update();
+}
+function setSeg(key,val){
+  S[key]=val;
+  renderPanel();
+  update();
+}
+
+function renderPanel(){
+  const v = S.variant;
+  const [fmin,fmax] = FLRANGE[v];
+  let html = '';
+
+  /* ── Fläche ── */
+  html += `<div class="sec">
+    <div class="sec-lbl">Fläche</div>
+    <div class="sec-q">${FLQUESTION[v]}</div>
+    <div class="sl-wrap">
+      <span class="sl-val" id="fl-val">${S.flaeche} m²</span>
+      <input type="range" min="${fmin}" max="${fmax}" step="5" value="${S.flaeche}" oninput="S.flaeche=+this.value;document.getElementById('fl-val').textContent=this.value+' m²';update()">
+    </div>
+  </div>`;
+
+  /* ── Standard ── */
+  const stdHelp = ['Funktionale Ausstattung, Standardmaterialien','BKI-Durchschnitt — gute Standardausstattung, zeitgemäße Materialien','Hochwertige Materialien, gehobene Ausführung'];
+  html += `<div class="sec">
+    <div class="sec-lbl">Ausstattungsstandard</div>
+    <div class="sec-q">Niveau</div>
+    <div class="pills">
+      <button class="pill ${S.standard===0?'on':''}" onclick="setSeg('standard',0)">Einfach</button>
+      <button class="pill ${S.standard===1?'on':''}" onclick="setSeg('standard',1)">Mittel</button>
+      <button class="pill ${S.standard===2?'on':''}" onclick="setSeg('standard',2)">Gehoben</button>
+    </div>
+    <div class="sec-help">${stdHelp[S.standard]}</div>
+  </div>`;
+
+  /* ══ VARIANTE: KOOPERATIV ══ */
+  if(v==='koop'){
+    html += `<div class="sec">
+      <div class="sec-lbl">Zugang</div>
+      ${togRow('Soll der Hauseingang barrierefrei umgebaut werden (Rampe, schwellenlos, Tür ≥ 90 cm)?','eingangBF')}
+    </div>`;
+    html += weBlock('Badezimmer & Küche','wk','Müssen Badezimmer oder Küchen ergänzt oder umgebaut werden?');
+    html += grundrissBlock([0,1,2]);
+  }
+
+  /* ══ VARIANTE: TEILEN ══ */
+  if(v==='teilen'){
+    html += `<div class="sec">
+      <div class="sec-lbl">Erschließung</div>
+      ${togRow('Soll die neue Wohnung einen separaten Eingang erhalten?','sepEingang')}
+      ${togRow('Benötigen Sie eine Veränderung an der Treppe für die neue Wohneinheit?','treppeChange')}
+      <div class="pills" style="margin-top:14px">
+        <button class="pill ${S.treppeChange && S.treppeArt===0?'on':''}" ${S.treppeChange?'':'disabled'} onclick="setSeg('treppeArt',0)">Bestehende Treppe umbauen</button>
+        <button class="pill ${S.treppeChange && S.treppeArt===1?'on':''}" ${S.treppeChange?'':'disabled'} onclick="setSeg('treppeArt',1)">Neue Außentreppe anbringen</button>
+      </div>
+    </div>`;
+    html += weBlock('Wohneinheit 1','we1','Müssen Badezimmer oder Küchen ergänzt oder umgebaut werden?');
+    html += weBlock('Wohneinheit 2','we2','Müssen Badezimmer oder Küchen ergänzt oder umgebaut werden?');
+    html += grundrissBlock([0,1,2,3]);
+  }
+
+  /* ══ VARIANTE: ERWEITERN ══ */
+  if(v==='erweitern'){
+    html += `<div class="sec">
+      <div class="sec-lbl">Art der Erweiterung</div>
+      <div class="sec-q">Wie soll die neue Fläche entstehen?</div>
+      <div class="pills">
+        <button class="pill ${S.erwArt==='dach'?'on':''}" onclick="setSeg('erwArt','dach')">Dachgeschoss ausbauen</button>
+        <button class="pill ${S.erwArt==='anbau'?'on':''}" onclick="setSeg('erwArt','anbau')">Anbau</button>
+        <button class="pill ${S.erwArt==='aufstockung'?'on':''}" onclick="setSeg('erwArt','aufstockung')">Aufstockung</button>
+      </div>
+      ${S.erwArt==='dach' ? `<div style="margin-top:18px">${togRow('Ist das Dach bereits gedämmt (GEG-Standard)?','dachGedaemmt')}</div>`:''}
+      ${S.erwArt==='aufstockung' ? `<div class="sec-help">Aufstockung beinhaltet Statikprüfung des Bestands, Dachabtrag und neues Dach.</div>`:''}
+    </div>`;
+    html += `<div class="sec">
+      <div class="sec-lbl">Nutzung</div>
+      ${togRow('Soll eine eigenständige, vermietbare Wohneinheit entstehen?','einheit')}
+    </div>`;
+    html += `<div class="sec">
+      <div class="sec-lbl">Erschließung</div>
+      ${togRow('Soll die neue Fläche einen separaten Eingang erhalten?','sepEingang')}
+      ${togRow('Benötigen Sie eine Veränderung an der Treppe?','treppeChange')}
+      <div class="pills" style="margin-top:14px">
+        <button class="pill ${S.treppeChange && S.treppeArt===0?'on':''}" ${S.treppeChange?'':'disabled'} onclick="setSeg('treppeArt',0)">Bestehende Treppe umbauen</button>
+        <button class="pill ${S.treppeChange && S.treppeArt===1?'on':''}" ${S.treppeChange?'':'disabled'} onclick="setSeg('treppeArt',1)">Neue Außentreppe anbringen</button>
+      </div>
+    </div>`;
+    html += weBlock('Badezimmer & Küche (neue Fläche)','wn','Müssen Badezimmer oder Küchen ergänzt oder umgebaut werden?');
+    html += grundrissBlock([0,1,2,3]);
+  }
+
+  /* ══ VARIANTE: NACHVERDICHTEN ══ */
+  if(v==='nachverdichten'){
+    html += `<div class="sec">
+      <div class="sec-lbl">Bauweise</div>
+      <div class="sec-q">Wie soll das neue Gebäude errichtet werden?</div>
+      <div class="pills">
+        <button class="pill ${S.bauweise==='massiv'?'on':''}" onclick="setSeg('bauweise','massiv')">Massivbau</button>
+        <button class="pill ${S.bauweise==='holz'?'on':''}" onclick="setSeg('bauweise','holz')">Holz- / Modulbau</button>
+      </div>
+      <div class="sec-help">${S.bauweise==='massiv'?'Klassischer Massivbau — langlebig, höhere Kosten und längere Bauzeit.':'Holzrahmen- oder Modulbau — schneller, günstiger, hoher Vorfertigungsgrad. Ein Badezimmer und Küchenanschlüsse sind im m²-Preis enthalten.'}</div>
+    </div>`;
+    html += `<div class="sec">
+      <div class="sec-lbl">Ausführung</div>
+      ${togRow('Soll das Gebäude unterkellert werden?','keller')}
+    </div>`;
+    html += `<div class="sec">
+      <div class="sec-lbl">Hausanschlüsse</div>
+      <div class="sec-q">Können die Anschlüsse (Wasser, Abwasser, Strom) des Bestandsgebäudes mitgenutzt werden?</div>
+      <div class="pills">
+        <button class="pill ${S.anschluss==='bestand'?'on':''}" onclick="setSeg('anschluss','bestand')">Ja, vom Bestand</button>
+        <button class="pill ${S.anschluss==='neu'?'on':''}" onclick="setSeg('anschluss','neu')">Nein, neue Anschlüsse</button>
+      </div>
+      <div class="sec-help">${S.anschluss==='bestand'?'Mitnutzung spart Erschließungskosten — Leitungsverlegung über das Grundstück (3.000–6.000 €).':'Neue Hausanschlüsse über den öffentlichen Anschlusspunkt (8.000–15.000 €).'}</div>
+    </div>`;
+    html += `<div class="sec">
+      <div class="sec-lbl">Ausstattung</div>
+      ${stepperRow('Weitere Badezimmer (1 Bad ist im m²-Preis enthalten)','nvBadWrap.nvBad')}
+      <div class="sec-help">Hinweis: Ob eine Bebauung des Grundstücks zulässig ist, regelt der Bebauungsplan Ihrer Gemeinde — bitte vor Planungsbeginn prüfen.</div>
+    </div>`;
+  }
+
+  $('cfg-body').innerHTML = html;
+  const flv=$('fl-val'); if(flv) flv.textContent = S.flaeche+' m²';
+}
+
+// nvBad über Pseudo-Pfad ansteuern
+Object.defineProperty(window,'nvBadWrap',{get(){return {get nvBad(){return S.nvBad}, set nvBad(v){S.nvBad=v}}}});
+// getPath/stepPath für nvBad-Sonderfall überschreiben:
+const _getPath = getPath;
+getPath = function(p){ if(p==='nvBadWrap.nvBad') return S.nvBad; return _getPath(p); };
+const _stepPath = stepPath;
+stepPath = function(p,d){
+  if(p==='nvBadWrap.nvBad'){ S.nvBad=Math.max(0,Math.min(2,S.nvBad+d)); $('stp-nvBadWrap-nvBad').textContent=S.nvBad; update(); return; }
+  _stepPath(p,d);
+};
+
+/* ═════════════════════ KOSTEN ═════════════════════ */
+/*
+  Preisbasis 2025 (brutto, inkl. Handwerkerleistung), am unteren realistischen Marktende kalibriert:
+  · Badezimmer barrierefrei umbauen (Bestand):  9.000 – 16.000 €
+  · Badezimmer zusätzlich (Duschbad, neu):      9.000 – 15.000 €
+  · Küche zusätzlich (Anschlüsse+Installation): 4.500 –  9.500 €
+  · Küche umbauen (Geräte vorhanden):           2.000 –  5.000 €
+  · Barrierefreier Hauseingang:                 3.000 –  8.000 €
+  · Separater Eingang (Durchbruch, Außentür):   4.500 –  9.000 €
+  · Treppe umbauen:                             6.000 – 12.000 € | Außentreppe: 9.000 – 16.000 €
+  · Schallschutz Trenndecke/-wand:              45 – 85 €/m²
+  · Elektro & Zähler zweite Einheit:            4.000 –  8.000 €
+  · Grundriss: 0 | 1.500–3.500 | 5.000–12.000 | 14.000–26.000 (inkl. Statik)
+*/
+function calc(){
+  const f = S.flaeche;
+  const std = [0.85, 1.0, 1.22][S.standard];
+  const items = [];
+  let bfPoolMid = 0;      // KfW-159-fähige Kosten (Barrierereduzierung)
+  let foerdMin = 0, foerdMax = 0;   // BEG-fähige energetische Kosten
+
+  function add(name, min, max, opts={}){
+    min = Math.round(min); max = Math.round(max);
+    if(max <= 0) return;
+    items.push({name, min, max, ...opts});
+    if(opts.bf) bfPoolMid += (min+max)/2;
+    if(opts.foerd){ foerdMin += min; foerdMax += max; }
+  }
+  const GR = [[0,0],[1500,3500],[5000,12000],[14000,26000]];
+  function addWE(prefix, we){
+    if(we.bfBad>0) add(prefix+'Barrierefreier Umbau Bad ('+we.bfBad+'×)', we.bfBad*9000*std, we.bfBad*16000*std, {bf:true});
+    if(we.zBad>0)  add(prefix+'Zusätzliches Badezimmer ('+we.zBad+'×)',  we.zBad*9000*std,  we.zBad*15000*std);
+    if(we.zK>0)    add(prefix+'Zusätzliche Küche ('+we.zK+'×)',          we.zK*4500*std,    we.zK*9500*std);
+    if(we.uK>0)    add(prefix+'Umbau Küche ('+we.uK+'×)',                we.uK*2000*std,    we.uK*5000*std);
+  }
+
+  let nkPct = 0.15;
+
+  /* ── KOOPERATIV ── */
+  if(S.variant==='koop'){
+    nkPct = 0.15;
+    add('Renovierung der vermieteten Räume', f*40*std, f*100*std);
+    addWE('', S.wk);
+    if(S.eingangBF) add('Barrierefreier Hauseingang (Rampe, Tür ≥ 90 cm)', 3000, 8000, {bf:true});
+    add('Grundrissanpassungen ('+['keine','geringe','mittlere','viele'][S.grundriss]+')', GR[S.grundriss][0], GR[S.grundriss][1]);
+  }
+
+  /* ── TEILEN ── */
+  if(S.variant==='teilen'){
+    nkPct = 0.17;
+    add('Renovierung & Anpassung der Flächen', f*60*std, f*140*std);
+    add('Schallschutz Trenndecke / Trennwand', f*45, f*85);
+    if(S.sepEingang) add('Separater Eingang (Durchbruch, Außentür)', 4500, 9000);
+    if(S.treppeChange) add(S.treppeArt===0?'Bestehende Treppe umbauen':'Neue Außentreppe', S.treppeArt===0?6000:9000, S.treppeArt===0?12000:16000);
+    addWE('WE 1: ', S.we1);
+    addWE('WE 2: ', S.we2);
+    add('Elektro & Zähler zweite Einheit', 4000, 8000);
+    add('Grundrissanpassungen ('+['keine','geringe','mittlere','viele'][S.grundriss]+')', GR[S.grundriss][0], GR[S.grundriss][1]);
+  }
+
+  /* ── ERWEITERN ── */
+  if(S.variant==='erweitern'){
+    nkPct = 0.18;
+    if(S.erwArt==='dach'){
+      add('Ausbau Dachgeschoss (Trockenbau, Böden, Innenausbau)', f*420*std, f*650*std);
+      if(!S.dachGedaemmt){
+        add('Dachdämmung (Zwischen-/Aufsparren)', f*1.3*140, f*1.3*200, {foerd:true});
+        add('Dachflächenfenster (2 Stk.)', 3000, 6500, {foerd:true});
+      }
+      add('Schallschutz Geschossdecke', f*45, f*85);
+    }
+    if(S.erwArt==='anbau'){
+      add('Rohbau Anbau (Fundament, Wände, Dach)', f*900*std, f*1300*std);
+      add('Fassade & Dämmung Anbau', f*180, f*280, {foerd:true});
+      add('Fenster & Außentüren', 3500, 8000, {foerd:true});
+      add('Innenausbau Anbau', f*330*std, f*520*std);
+    }
+    if(S.erwArt==='aufstockung'){
+      add('Statikprüfung Bestand', 3000, 6000);
+      add('Rohbau Aufstockung (Holzrahmenbau, inkl. Dachabtrag)', f*1050*std, f*1500*std);
+      add('Neues Dach inkl. Dämmung', f*1.2*190, f*1.2*280, {foerd:true});
+      add('Innenausbau Aufstockung', f*330*std, f*520*std);
+    }
+    add('Elektro & Heizung erweitern', f*60, f*100);
+    if(S.sepEingang) add('Separater Eingang', 4500, 9000);
+    if(S.treppeChange) add(S.treppeArt===0?'Bestehende Treppe umbauen':'Neue Außentreppe', S.treppeArt===0?6000:9000, S.treppeArt===0?12000:16000);
+    addWE('', S.wn);
+    if(S.einheit) add('Elektro & Zähler zweite Einheit', 4000, 8000);
+    add('Grundrissanpassungen Bestand ('+['keine','geringe','mittlere','viele'][S.grundriss]+')', GR[S.grundriss][0], GR[S.grundriss][1]);
+  }
+
+  /* ── NACHVERDICHTEN ── */
+  if(S.variant==='nachverdichten'){
+    nkPct = 0.18;
+    const kw = S.bauweise==='massiv' ? [2100,2800] : [1750,2400];
+    add('Neubau Wohngebäude ('+(S.bauweise==='massiv'?'Massivbau':'Holz-/Modulbau')+', inkl. 1 Bad & Küchenanschluss)', f*kw[0]*std, f*kw[1]*std);
+    if(S.keller) add('Unterkellerung', f*280, f*400);
+    if(S.anschluss==='bestand') add('Anschluss an bestehende Hausanschlüsse', 3000, 6000);
+    else add('Neue Hausanschlüsse (Wasser, Abwasser, Strom)', 8000, 15000);
+    if(S.nvBad>0) add('Weitere Badezimmer ('+S.nvBad+'×)', S.nvBad*9000*std, S.nvBad*15000*std);
+    add('Außenanlagen & Zuwegung', 5000, 12000);
+  }
+
+  /* ── Nebenkosten ── */
+  const subMin = items.reduce((s,i)=>s+i.min,0);
+  const subMax = items.reduce((s,i)=>s+i.max,0);
+  const nkMin = Math.round(subMin*nkPct), nkMax = Math.round(subMax*nkPct);
+  items.push({name:'Nebenkosten (Planung, Genehmigung etc.)', min:nkMin, max:nkMax});
+
+  const totalMin = subMin+nkMin, totalMax = subMax+nkMax;
+  const foerdSplitMin = foerdMin + Math.round(bfPoolMid*0.9);
+  const foerdSplitMax = foerdMax + Math.round(bfPoolMid*1.1);
+
+  return { items, totalMin, totalMax, foerdMin, foerdMax, bfPoolMid, foerdSplitMin, foerdSplitMax, nkPct };
+}
+
+/* ═════════════════════ FÖRDERUNG ═════════════════════ */
+function calcFoerder(c){
+  const rows = [];
+  const kfw159 = c.bfPoolMid>0 ? Math.min(50000, Math.round(c.bfPoolMid/500)*500) : 0;
+  const beg = c.foerdMin>0 ? Math.round(((c.foerdMin+c.foerdMax)/2)*0.15/500)*500 : 0;
+
+  if(S.variant==='koop' || S.variant==='teilen'){
+    rows.push({n:'KfW 159 – Altersgerecht Umbauen', b:'b-blue', bt:'Darlehen', s:'Bis 50.000 €, 1,15 % eff. p.a., 10 Jahre · Zugang + Bad', v: kfw159>0?fmtK(kfw159):'—', vc:'var(--blue)'});
+    if(c.bfPoolMid>0) rows.push({n:'Zuschuss der Pflegekasse', b:'b-gray', bt:'bedingt', s:'Bis 4.180 € je pflegebedürftiger Person (§ 40 SGB XI), Pflegegrad vorausgesetzt', v:'bis 4.180 €', vc:'var(--ink3)'});
+    rows.push({n:'BEG EM – Energetische Einzelmaßnahmen', b:'b-green', bt:'Zuschuss', s:'15 % Zuschuss — nur wenn Dämmung/Fenster Teil des Projekts sind', v: beg>0?('– '+fmtK(beg)):'—', vc:'var(--green-dark)'});
+  }
+  if(S.variant==='erweitern'){
+    rows.push({n:'BEG EM – Dämmung & Fenster', b:'b-green', bt:'Zuschuss', s:'15 % auf förderfähige Dämmkosten (BAFA), nicht rückzahlbar', v: beg>0?('– '+fmtK(beg)):'—', vc:'var(--green-dark)'});
+    rows.push({n:'KfW 159 – Altersgerecht Umbauen', b:'b-blue', bt:'Darlehen', s:'Bis 50.000 €, 1,15 % eff. p.a. · wenn barrierefreie Maßnahmen enthalten', v: kfw159>0?fmtK(kfw159):'—', vc:'var(--blue)'});
+    rows.push({n:'KfW 261 – Effizienzhaus', b:'b-gray', bt:'optional', s:'Bis 150.000 € + Tilgungszuschuss, wenn Gesamtgebäude EH-Standard erreicht', v:'Projektabhängig', vc:'var(--ink3)'});
+  }
+  if(S.variant==='nachverdichten'){
+    rows.push({n:'KfW 297/298 – Klimafreundlicher Neubau', b:'b-blue', bt:'Darlehen', s:'Bis 100.000 € zinsgünstig, wenn Effizienzhaus 40 erreicht wird', v:'Projektabhängig', vc:'var(--ink3)'});
+    rows.push({n:'KfW 296 – Neubau Niedrigpreissegment', b:'b-gray', bt:'optional', s:'Zinsgünstiges Darlehen für kompakte, kostenreduzierte Neubauten', v:'Projektabhängig', vc:'var(--ink3)'});
+  }
+  return { rows, kfw159, beg };
+}
+
+/* ═════════════════════ UPDATE ═════════════════════ */
+function hasRent(){
+  if(S.variant==='erweitern') return S.einheit;
+  return true;
+}
+
+function update(){
+  if(!S.variant) return;
+  const c = calc();
+  const fo = calcFoerder(c);
+
+  /* live links */
+  $('live-price').textContent = fmtK(c.totalMin)+' – '+fmtK(c.totalMax);
+  $('live-area').textContent = S.flaeche+' m²';
+
+  /* summary hero */
+  $('sum-price').textContent = fmtK(c.totalMin)+' – '+fmtK(c.totalMax);
+  $('sum-price-sub').innerHTML = 'Geschätzte Gesamtkosten (inkl. ca. '+Math.round(c.nkPct*100)+' % Nebenkosten)<br>± 25–30 % · Preisbasis 2025 · Bayern / Süddeutschland';
+
+  const nfMin = c.totalMin - c.foerdSplitMin, nfMax = c.totalMax - c.foerdSplitMax;
+  $('tile-nf').textContent = fmtK(Math.max(0,nfMin))+' – '+fmtK(Math.max(0,nfMax));
+  $('tile-ff').textContent = c.foerdSplitMax>0 ? fmtK(c.foerdSplitMin)+' – '+fmtK(c.foerdSplitMax) : 'Keine';
+
+  /* kostenliste */
+  $('kliste').innerHTML = c.items.map(it=>
+    `<div class="krow"><span class="kn">${it.name}${it.foerd?' <span class="badge b-green">förderf.</span>':''}${it.bf?' <span class="badge b-blue">KfW 159</span>':''}</span><span class="kv">${fmtK(it.min)} – ${fmtK(it.max)}</span></div>`
+  ).join('');
+
+  /* förderrows */
+  $('foerd-rows').innerHTML = fo.rows.map(r=>
+    `<div class="frow"><div><div class="fn">${r.n}<span class="badge ${r.b}">${r.bt}</span></div><div class="fsub">${r.s}</div></div><span class="fv" style="color:${r.vc}">${r.v}</span></div>`
+  ).join('');
+  $('f-zu').textContent = fo.beg>0 ? '– '+fmtK(fo.beg) : '0 €';
+  $('f-darl').textContent = fo.kfw159>0 ? fmtK(fo.kfw159) : '—';
+
+  /* nebenkosten */
+  const rent = hasRent();
+  const efhF = Math.max(130, S.flaeche + 60);
+  const nkCustomEl = $('nk-custom');
+  if(nkCustomEl && nkCustomEl.value) S.nkCustom = +nkCustomEl.value; else S.nkCustom = null;
+  const bkY = S.nkCustom!=null && S.nkCustom>0 ? S.nkCustom : Math.round(efhF*3.93*12/100)*100;
+  $('nk-est').textContent = '~'+fmtE(bkY);
+  const anteil = rent ? Math.min(0.6, S.flaeche/efhF) : 0;
+  const umlage = Math.round(bkY*0.60*anteil/12);
+  const heizSpar = c.foerdMin>0 ? Math.round(bkY*0.35*0.18/12) : 0;
+  const bkErsp = umlage + heizSpar;
+  $('nk-ersp').textContent = fmtE(bkErsp);
+  $('mb-bk-sub').textContent = heizSpar>0 ? 'Umlage nach Fläche + ~18 % Heizersparnis durch Dämmung' : 'Umlagefähiger Anteil nach Flächenschlüssel';
+
+  /* finance sichtbar? */
+  $('miete-card').style.display = rent?'block':'none';
+  $('fp-card').style.display = rent?'block':'none';
+  $('fs-card').style.display = rent?'block':'none';
+  $('mb-card').style.display = rent?'block':'none';
+  $('chart-card').style.display = rent?'block':'none';
+
+  if(rent){
+    const ek = +$('fp-ek').value;
+    const zins = +$('fp-zins').value/1000;
+    const lz = +$('fp-lz').value;
+    const mieteQm = +$('miete').value;
+    $('fp-ek-val').textContent = fmtK(ek);
+    $('fp-zins-val').textContent = (+$('fp-zins').value/10).toFixed(1).replace('.',',')+' %';
+    $('fp-lz-val').textContent = lz+' Jahre';
+    $('miete-val').textContent = mieteQm.toLocaleString('de-DE',{minimumFractionDigits:1})+' €/m²';
+    $('fs-bank-sub').textContent = (+$('fp-zins').value/10).toFixed(1).replace('.',',')+' % eff. · '+lz+' J. · Annuität';
+
+    const costMid = (c.totalMin+c.totalMax)/2;
+    const zuFin = Math.max(0, Math.round((costMid - fo.beg - ek)/500)*500);
+    const dKfw = Math.min(fo.kfw159, zuFin);
+    const dBank = Math.max(0, zuFin - dKfw);
+
+    $('fp-fin').textContent = fmtK(zuFin);
+    $('fin-display').value = Math.min(300000, zuFin);
+    $('fs-ek').textContent = fmtK(ek);
+    $('fs-zu').textContent = fo.beg>0 ? '– '+fmtK(fo.beg) : '0 €';
+    $('fs-fin').textContent = fmtK(zuFin);
+    $('fs-kfw').textContent = fmtK(dKfw);
+    $('fs-bank').textContent = fmtK(dBank);
+    $('fs-total').textContent = fmtK(dKfw+dBank);
+
+    const rKfw = annRate(dKfw, 0.0115, 10);
+    const rBank = annRate(dBank, zins, lz);
+    const rRueck = S.flaeche*1.0;
+    const rGes = rKfw+rBank+rRueck;
+    const miete = S.flaeche*mieteQm;
+    const bilanz = miete + bkErsp - rGes;
+
+    $('mb-kfw').textContent = '– '+fmtE(Math.round(rKfw));
+    $('mb-bank').textContent = '– '+fmtE(Math.round(rBank));
+    $('mb-rueck').textContent = '– '+fmtE(Math.round(rRueck));
+    $('mb-ges').textContent = '– '+fmtE(Math.round(rGes));
+    $('mb-miete').textContent = '+ '+fmtE(Math.round(miete));
+    $('mb-miete-sub').textContent = 'Kaltmiete '+S.flaeche+' m² à '+mieteQm.toLocaleString('de-DE',{minimumFractionDigits:1})+' €';
+    $('mb-bk').textContent = '+ '+fmtE(bkErsp);
+
+    const pos = bilanz>=0;
+    $('ue-t').textContent = pos ? 'Monatlicher Überschuss' : 'Monatlicher Eigenanteil';
+    $('ue-t').className = 'ue-t'+(pos?'':' neg');
+    $('ue-v').textContent = (pos?'+ ca. ':'– ca. ')+fmtE(Math.abs(Math.round(bilanz)))+' / Monat';
+    $('ue-v').className = 'ue-v'+(pos?'':' neg');
+    $('ue-s').textContent = pos ? 'Die Maßnahme trägt sich weitgehend selbst' : 'Zuzahlung erforderlich — Eigenkapital oder Miete prüfen';
+
+    const deck = rGes>0 ? Math.round((miete+bkErsp)/rGes*100) : 0;
+    $('deck-pct').textContent = deck+' %';
+    $('deck-fill').style.width = Math.min(100,deck)+'%';
+    $('deck-fill').style.background = deck>=100?'var(--green)':deck>=75?'#c98a1b':'var(--red)';
+    $('deck-pct').style.color = deck>=100?'var(--green-text)':deck>=75?'#a06c0d':'var(--red)';
+
+    buildChart(dKfw, dBank, zins, lz, miete, bkErsp, ek);
+  }
+}
+
+/* ═════════════════════ ÜBERGABE AN HAUS-CHECK ═════════════════════ */
+// Konfiguration bleibt im Browser (sessionStorage) und wird erst mit dem Haus-Check-Formular abgeschickt.
+function konfigurationAlsJSON(){
+  const c = calc(), fo = calcFoerder(c);
+  const zustand = JSON.parse(JSON.stringify(S));
+  const finanzen = hasRent() ? {
+    mieteQm:+$('miete').value, plz:$('plz').value.trim()||null,
+    eigenkapital:+$('fp-ek').value, laufzeitJahre:+$('fp-lz').value, zinsBank:+$('fp-zins').value/1000,
+  } : null;
+  return {
+    version:1, erstellt:new Date().toISOString(),
+    variante:S.variant, titel:VTITLES[S.variant], zustand,
+    kosten:{min:c.totalMin, max:c.totalMax, nebenkostenAnteil:c.nkPct, positionen:c.items},
+    foerderung:{kfw159:fo.kfw159, beg:fo.beg, positionen:fo.rows.map(r=>({name:r.n, art:r.bt, wert:r.v}))},
+    finanzen,
+  };
+}
+function zumHausCheck(){
+  try{ sessionStorage.setItem('bodenlos.konfiguration', JSON.stringify(konfigurationAlsJSON())); }catch(e){}
+  location.href = '../haus-check/';
+}
+(function(){
+  const a = $('mail-termin'); if(!a) return;
+  a.href = 'mailto:'+window.BODENLOS.kontaktEmail+'?subject='+encodeURIComponent('Beratungstermin – Umbau-Konfigurator');
+})();
+
+/* ═════════════════════ CHART ═════════════════════ */
+function buildChart(dKfw,dBank,zins,lz,miete,bkSpar,ek){
+  const ctx = $('chart'); if(!ctx) return;
+  const labels=[],rest=[],kum=[],netto=[];
+  let skfw=dKfw, sbank=dBank, kumM=0;
+  const rk = annRate(dKfw,0.0115,10), rb = annRate(dBank,zins,lz);
+  for(let y=0;y<=20;y++){
+    labels.push('J.'+y);
+    rest.push(Math.round(Math.max(0,skfw+sbank)));
+    kum.push(Math.round(kumM));
+    netto.push(Math.round(Math.max(0, ek-kumM)));
+    for(let m=0;m<12;m++){
+      const zk=skfw*0.0115/12, tk=y<10?Math.min(skfw,rk-zk):0; skfw=Math.max(0,skfw-tk);
+      const zb=sbank*zins/12, tb=Math.min(sbank,rb-zb); sbank=Math.max(0,sbank-tb);
+      kumM += (miete+bkSpar);
+    }
+  }
+  if(chart){chart.destroy();chart=null;}
+  chart = new Chart(ctx,{
+    type:'bar',
+    data:{labels,datasets:[
+      {type:'bar',label:'Nettoinvestition',data:netto,backgroundColor:'#dbe9f8',borderColor:'#b9d2f2',borderWidth:.5,order:3},
+      {type:'line',label:'Restschuld',data:rest,borderColor:'#E24B4A',borderWidth:1.6,pointRadius:0,tension:.3,order:1},
+      {type:'line',label:'Kum. Mieteinnahmen',data:kum,borderColor:'#4E7E5B',borderWidth:1.6,borderDash:[5,3],pointRadius:0,tension:.3,order:2},
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+Math.round(c.raw).toLocaleString('de-DE')+' €'}}},
+      scales:{
+        x:{ticks:{font:{size:10},color:'#a3a29b',autoSkip:true,maxTicksLimit:11,maxRotation:0},grid:{display:false}},
+        y:{ticks:{font:{size:10},color:'#a3a29b',callback:v=>Math.round(v/1000)+'k €'},grid:{color:'rgba(0,0,0,.05)'}}
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
