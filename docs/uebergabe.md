@@ -32,7 +32,7 @@ Die Website hat zwei Zielgruppen mit getrennten Bereichen: **Hausbesitzer** und 
 | Repo `BodenlosCM/Tools` – **privat**, leer | angelegt |
 | Ruleset „main schützen“ im Repo Website (Active, Ziel: Default branch, Restrict deletions, Block force pushes, Require a pull request, Required approvals = 0, Bypass-Liste leer) | erklärt – **bitte prüfen, ob aktiv** |
 | GitHub Pages für Website (Deploy from a branch → `main` / root) | **offen** |
-| Claude GitHub App für `BodenlosCM` (nötig, damit Claude Code pushen und auf `Tools` zugreifen kann) | **offen** (siehe Protokoll 04.12.2026) |
+| Claude GitHub App für `BodenlosCM` (nötig, damit Claude Code pushen und auf `Tools` zugreifen kann) | für `Website` erledigt (04.12.2026), `Tools` siehe Protokoll |
 | Clemens Zugriff auf beide Repos | **offen** |
 | Zwei-Faktor-Anmeldung für beide Konten | **offen** |
 | Klären: Ist `BodenlosCM` eine Organisation oder ein persönliches Konto? (Repo-Settings → Access: „Collaborators and teams“ = Organisation, nur „Collaborators“ = persönlich) | **offen** |
@@ -292,7 +292,7 @@ Branch: `phase-0/landing-und-konfigurator` (Claude Code)
 - Impressum und Datenschutzerklärung (offene Frage 7; juristische Prüfung)
 
 **Zugriff / Blocker**
-- Repo `Website`: Claude Code kann lesen, aber **nicht pushen** – die Claude GitHub App ist für `BodenlosCM` nicht installiert. Lösung: unter https://claude.ai/connect-github GitHub verbinden und die App für `BodenlosCM` installieren.
+- Repo `Website`: Push war zunächst blockiert (Claude GitHub App fehlte für `BodenlosCM`). **Gelöst am 04.12.2026** – App installiert, Branch gepusht, Pull Request geöffnet.
 - Repo `Tools`: kein Zugriff (privat, gleiche Ursache). `API.md` und der Server können erst danach angelegt werden.
 - GitHub Pages ist noch nicht aktiviert (Settings → Pages → Deploy from a branch → `main` / root).
 
