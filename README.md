@@ -4,11 +4,11 @@ Statische Website (HTML, CSS, JS), veröffentlicht über GitHub Pages: <https://
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | Startseite – Weiche zwischen Hausbesitzern und Kommunen |
+| `/` | leitet auf `/hausbesitzer/` weiter (keine gemeinsame Startseite) |
 | `/hausbesitzer/` | Infoseite (5 Schritte) |
 | `/hausbesitzer/konfigurator/` | Umbau-Konfigurator (rechnet im Browser) |
 | `/hausbesitzer/haus-check/` | Anfrageformular mit Upload (Server: Repo `BodenlosCM/Tools`) |
-| `/kommunen/` | Bereich für Kommunen |
+| `/kommunen/` | Bereich für Kommunen – nur direkt erreichbar, kein Link aus dem Hausbesitzer-Bereich |
 | `/impressum/`, `/datenschutz/` | Rechtliches (noch Platzhalter) |
 
 Lokal ansehen: `python3 -m http.server` im Repo-Ordner, dann <http://localhost:8000/>.

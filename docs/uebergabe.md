@@ -18,7 +18,7 @@ Zielbild für Hausbesitzer: **5 Schritte, 2 Entscheidungen, 1 Ansprechpartner**
 4. **Umbau schlüsselfertig**
 5. **Übergabe & Miete**
 
-Die Website hat zwei Zielgruppen mit getrennten Bereichen: **Hausbesitzer** und **Kommunen**.
+Die Website hat zwei Zielgruppen mit getrennten Bereichen: **Hausbesitzer** und **Kommunen**. Die Bereiche wissen nichts voneinander (Entscheidung 04.12.2026, siehe Protokoll).
 
 **Beteiligte:** ich (Website, Inhalte) und Clemens (Umbau-Konfigurator). Wir arbeiten beide mit Claude Code, parallel.
 
@@ -52,7 +52,7 @@ Die Website hat zwei Zielgruppen mit getrennten Bereichen: **Hausbesitzer** und 
 ## 3. Architekturentscheidungen
 
 ```
-Repo Website (öffentlich) ──GitHub Pages──> <domain>/              Startseite = Weiche
+Repo Website (öffentlich) ──GitHub Pages──> <domain>/              leitet auf /hausbesitzer/ weiter
                                             <domain>/hausbesitzer/ Infoseite + Konfigurator
                                             <domain>/kommunen/
                                                   │  Anfrage (HTTPS, JSON/multipart)
@@ -164,7 +164,7 @@ POST /v1/anfragen        (multipart/form-data)
 ## 6. Ziel-Struktur Repo `Website`
 
 ```
-/index.html                      Startseite (Weiche: Hausbesitzer / Kommunen)
+/index.html                      Weiterleitung auf /hausbesitzer/ (keine gemeinsame Startseite)
 /hausbesitzer/index.html         Infoseite (Zielbild 5 Schritte) → Button zum Konfigurator
 /hausbesitzer/konfigurator/      Konfigurator (aus v7)
 /kommunen/index.html
@@ -234,6 +234,26 @@ POST /v1/anfragen        (multipart/form-data)
 ---
 
 ## 11. Protokoll
+
+### 04.12.2026 – Gemeinsame Landing-Page entfernt, Bereiche getrennt
+
+Branch: `bereiche-trennen` (Claude Code)
+
+**Entscheidung:** Hausbesitzer und Kommunen sollen nichts voneinander wissen. Die gemeinsame Startseite (Weiche) entfällt. Der Kommunen-Bereich bleibt unter `<domain>/kommunen/`.
+
+**Umgesetzt**
+- `/index.html` ist keine Weiche mehr. Die Seite leitet sofort auf `/hausbesitzer/` weiter (Meta-Refresh + JavaScript + sichtbarer Link als Rückfall).
+- Hausbesitzer-Seiten: Der Link „Für Kommunen“ ist entfernt. Die Navigation zeigt nur noch „Konfigurator“ und „Haus-Check“, das Logo führt zu `/hausbesitzer/`. Die Überzeile heißt jetzt „Mehr Wohnraum im eigenen Haus“ statt „Für Hausbesitzer“.
+- Kommunen-Seite: Der Link „Für Hausbesitzer“ ist entfernt, das Logo führt zu `/kommunen/`.
+- Impressum/Datenschutz (gemeinsam): Das Logo ist kein Link mehr, die Navigation in die Bereiche ist entfernt. Stattdessen gibt es „⟵ Zurück“ (Browser-Verlauf), damit niemand im anderen Bereich landet.
+- Nicht mehr benötigtes CSS der Weiche ist entfernt. `CLAUDE.md` hat eine neue Regel „Bereiche wissen nichts voneinander“, dazu sind README und Abschnitte 1, 3, 6 dieses Dokuments angepasst.
+
+**Folgen / zu bedenken**
+- Wer nur `<domain>` aufruft, landet bei den Hausbesitzern. Kommunen brauchen den direkten Link `<domain>/kommunen/`, z. B. in Anschreiben, E-Mail-Signatur oder Präsentationen.
+- Suchmaschinen finden `/kommunen/` ohne internen Link nur schwer. Falls Kommunen über Google kommen sollen, später eine `sitemap.xml` ergänzen (die ist für Besucher unsichtbar).
+- Impressum und Datenschutzerklärung bleiben gemeinsam und gelten für beide Bereiche.
+
+**Getestet:** siehe Pull Request (alle Seiten unter `/Website/`, keine Links zwischen den Bereichen, keine externen Anfragen).
 
 ### 04.12.2026 – Phase 0: Landing-Page, Hausbesitzer-Bereich, Konfigurator, Haus-Check-Formular
 
