@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haus-Check anfragen – Bodenlos</title>
+<meta name="description" content="Schicken Sie Bodenlos Ihre Kontaktdaten, Grundrisse und Fotos für einen Haus-Check.">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Bodenlos – zur Startseite">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2 26,13 26,16 2,16 2,13" fill="#4E7E5B"/><rect x="2" y="17" width="24" height="10" fill="#111110"/></svg>
+      Bodenlos
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../" aria-current="page">Für Hausbesitzer</a>
+      <a href="../../kommunen/">Für Kommunen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">Schritt 1 · Haus-Check</div>
+      <h1>Haus-Check anfragen</h1>
+      <p class="lead">Erzählen Sie uns von Ihrem Haus. Wenn Sie Grundrisse, Pläne oder Fotos haben, laden Sie diese gleich mit hoch – dann können wir Ihr Vorhaben schneller einschätzen. Wir melden uns bei Ihnen.</p>
+
+      <form class="form" id="anfrage" novalidate style="margin-top:40px">
+        <div class="cfg-box" id="cfg-box" hidden>
+          <h3>Ihre Konfiguration wird mitgeschickt</h3>
+          <dl id="cfg-dl"></dl>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn ghost" id="cfg-remove">Nicht mitschicken</button>
+            <a class="btn ghost" href="../konfigurator/">Zum Konfigurator</a>
+          </div>
+        </div>
+        <p class="muted" id="cfg-none" style="margin-bottom:28px">Noch keine Kostenschätzung gemacht? <a href="../konfigurator/">Zum Umbau-Konfigurator</a> – das Ergebnis wird dann automatisch hier übernommen.</p>
+
+        <h2>Kontakt</h2>
+        <p class="muted" style="margin-bottom:22px">Pflichtfelder sind mit * markiert.</p>
+
+        <div class="field">
+          <label for="f-name">Name *</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="f-email">E-Mail-Adresse *</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required maxlength="254">
+        </div>
+        <div class="field">
+          <label for="f-telefon">Telefon (optional)</label>
+          <input type="tel" id="f-telefon" name="telefon" autocomplete="tel" maxlength="50">
+          <div class="hint">Wenn Sie lieber angerufen werden möchten.</div>
+        </div>
+
+        <h2 style="margin-top:40px">Ihr Haus</h2>
+        <div class="field">
+          <label for="f-strasse">Straße und Hausnummer (optional)</label>
+          <input type="text" id="f-strasse" name="strasse" autocomplete="street-address" maxlength="200">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-plz">PLZ *</label>
+            <input type="text" id="f-plz" name="plz" autocomplete="postal-code" inputmode="numeric" maxlength="5" required>
+          </div>
+          <div class="field">
+            <label for="f-ort">Ort</label>
+            <input type="text" id="f-ort" name="ort" autocomplete="address-level2" maxlength="100">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-nachricht">Was haben Sie vor? (optional)</label>
+          <textarea id="f-nachricht" name="nachricht" maxlength="2000" aria-describedby="f-nachricht-hint"></textarea>
+          <div class="hint" id="f-nachricht-hint">Höchstens 2.000 Zeichen.</div>
+        </div>
+
+        <fieldset class="field" style="border:none">
+          <legend>Grundrisse, Pläne und Fotos (optional)</legend>
+          <div class="drop" id="drop">
+            <p style="margin-bottom:12px">Dateien hierher ziehen oder auswählen</p>
+            <input type="file" id="f-dateien" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,application/pdf,image/jpeg,image/png,image/heic,image/heif" aria-describedby="f-dateien-hint">
+          </div>
+          <div class="hint" id="f-dateien-hint">PDF, JPG, PNG oder HEIC (Handyfotos) · bis zu 10 Dateien · je höchstens 20 MB</div>
+          <ul class="files" id="file-list" aria-live="polite"></ul>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Bitte leer lassen</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <div class="check">
+            <input type="checkbox" id="f-einwilligung" name="einwilligung" value="true" required>
+            <label for="f-einwilligung">Ich bin einverstanden, dass Bodenlos meine Angaben und Unterlagen zur Bearbeitung meiner Anfrage verarbeitet und speichert. Details stehen in der <a href="../../datenschutz/">Datenschutzerklärung</a>. Ich kann die Einwilligung jederzeit widerrufen. *</label>
+          </div>
+        </div>
+
+        <div id="form-err" class="err" role="alert" aria-live="assertive"></div>
+        <div class="btn-row">
+          <button type="submit" class="btn" id="submit">Haus-Check anfragen <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© Bodenlos</span>
+    <nav aria-label="Rechtliches">
+      <a href="../../impressum/">Impressum</a>
+      <a href="../../datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/haus-check.js"></script>
+</body>
+</html>

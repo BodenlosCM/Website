@@ -2,7 +2,7 @@
 
 Stand: 04.12.2026 · Zusammenfassung einer Planungs-Konversation mit Claude (claude.ai, Projekt „Bodenlos“)
 
-**So nutzt Du diese Datei:** Lege sie ins Repo `Website` unter `docs/uebergabe.md` (oder gib sie Claude Code direkt) und starte mit dem Auftrag in Abschnitt 10.
+**So nutzt Du diese Datei:** Sie liegt im Repo `Website` unter `docs/uebergabe.md`. Abschnitte 1–10 sind die ursprüngliche Planung, **Abschnitt 11 ist das laufende Protokoll** – neueste Einträge oben.
 
 ---
 
@@ -32,6 +32,7 @@ Die Website hat zwei Zielgruppen mit getrennten Bereichen: **Hausbesitzer** und 
 | Repo `BodenlosCM/Tools` – **privat**, leer | angelegt |
 | Ruleset „main schützen“ im Repo Website (Active, Ziel: Default branch, Restrict deletions, Block force pushes, Require a pull request, Required approvals = 0, Bypass-Liste leer) | erklärt – **bitte prüfen, ob aktiv** |
 | GitHub Pages für Website (Deploy from a branch → `main` / root) | **offen** |
+| Claude GitHub App für `BodenlosCM` (nötig, damit Claude Code pushen und auf `Tools` zugreifen kann) | **offen** (siehe Protokoll 04.12.2026) |
 | Clemens Zugriff auf beide Repos | **offen** |
 | Zwei-Faktor-Anmeldung für beide Konten | **offen** |
 | Klären: Ist `BodenlosCM` eine Organisation oder ein persönliches Konto? (Repo-Settings → Access: „Collaborators and teams“ = Organisation, nur „Collaborators“ = persönlich) | **offen** |
@@ -229,3 +230,81 @@ POST /v1/anfragen        (multipart/form-data)
 > Öffne danach einen Pull Request mit einer kurzen Liste der Änderungen. Frag mich vorher, falls etwas unklar ist.
 >
 > Danach planen wir Phase 1: Schlag mir für den Upload eine konkrete Hosting-Lösung (Option A, B oder C) mit Kosten, EU-Standort und AVV vor, bevor Du Code schreibst.
+
+---
+
+## 11. Protokoll
+
+### 04.12.2026 – Phase 0: Landing-Page, Hausbesitzer-Bereich, Konfigurator, Haus-Check-Formular
+
+Branch: `phase-0/landing-und-konfigurator` (Claude Code)
+
+**Auftrag:** übergeordnete Landing-Page für Hausbesitzer und Kommunen; von dort zu den beiden Tools. Das Hausbesitzer-Tool soll Daten (Grundrisse, Adresse usw.) verarbeiten und speichern können. Das Kommunen-Tool liefert Clemens nach.
+
+**Umgesetzt**
+
+| Pfad | Inhalt |
+|---|---|
+| `/index.html` | Landing-Page = Weiche: zwei große Karten „Ich besitze ein Haus“ / „Ich vertrete eine Kommune“, darunter „5 Schritte · 2 Entscheidungen · 1 Ansprechpartner“ |
+| `/hausbesitzer/index.html` | Infoseite mit den 5 Schritten und 2 Entscheidungen, Einstieg in Konfigurator und Haus-Check |
+| `/hausbesitzer/konfigurator/index.html` | Konfigurator aus v7 (erster Commit = unveränderte v7, damit die Änderungen im Diff sichtbar sind) |
+| `/hausbesitzer/haus-check/index.html` | **Neues Anfrageformular** mit Kontakt, Adresse, Nachricht, Datei-Upload, Einwilligung, Honeypot |
+| `/kommunen/index.html` | Infoseite mit Platzhalter „Werkzeug in Vorbereitung“ und E-Mail-Kontakt |
+| `/impressum/`, `/datenschutz/` | Platzhalterseiten (gelb markierte To-dos), `noindex` |
+| `/assets/css/site.css`, `/assets/css/fonts.css` | gemeinsame Gestaltung, Inter lokal (`/assets/fonts/`, OFL-Lizenz liegt bei) |
+| `/assets/js/config.js` | **zentrale Einstellungen:** Kontakt-E-Mail, API-Adresse, Upload-Grenzen |
+| `/assets/js/haus-check.js` | Formularlogik |
+| `/assets/js/vendor/chart-4.4.1.umd.js` | Chart.js lokal (MIT-Lizenz liegt bei) |
+| `CLAUDE.md`, `.gitignore`, `README.md` | gemäß Abschnitt 7, ergänzt um neue Pfade und Protokollpflicht |
+
+**Konfigurator – erledigt aus Abschnitt 4**
+- [x] Google Fonts entfernt, Inter lokal eingebunden
+- [x] Chart.js lokal eingebunden
+- [x] „Beratungstermin vereinbaren“ → E-Mail-Link; neuer Haupt-Button **„Haus-Check anfragen“** übergibt die Konfiguration an das Formular; „Voll-Konfigurator“ ausgeblendet
+- [x] Fußzeile mit Impressum/Datenschutz; Kopfzeile mit „Bodenlos“ (Link zur Startseite) und „Für Hausbesitzer“; `<title>` und Meta-Beschreibung
+- [x] Kontrast: `--ink3` und `--ink4` auf #6b6a64 abgedunkelt (≥ 4,5:1); Hinweistext am Ende 15 px statt 12,5 px; einige kleine Texte vergrößert
+- [x] Startkacheln und Grundriss-Karten sind jetzt `button` (Tastatur), sichtbarer Fokusrahmen
+- [x] Unbenutzte Variable `bkYear` entfernt
+- [ ] Offen: viele Texte im Konfigurator sind weiterhin < 16 px (Design-Entscheidung, bewusst nicht pauschal geändert)
+- [ ] Offen (Clemens): Zinssätze/Förderbedingungen zentral auslagern und „Stand: …“ anzeigen; Preisbasis „Bayern“ vs. bundesweite PLZ
+
+**Wie die Datenübergabe funktioniert**
+1. Konfigurator → Klick auf „Haus-Check anfragen“ → Konfiguration (Variante, Zustand `S`, Kostenpositionen, Förderung, Finanzparameter) wird als JSON im `sessionStorage` des Browsers abgelegt. Es geht dabei **nichts** an einen Server.
+2. Formular zeigt die übernommene Konfiguration an (abwählbar), prüft Pflichtfelder, PLZ, E-Mail, Dateityp (PDF/JPG/PNG/HEIC), Größe (≤ 20 MB) und Anzahl (≤ 10).
+3. Absenden:
+   - **Solange `apiBase` in `assets/js/config.js` `null` ist** (heute): Das Formular sendet nichts, sondern öffnet eine vorausgefüllte E-Mail an `kontaktEmail` mit der Bitte, Unterlagen anzuhängen.
+   - **Sobald der Server steht:** `POST {apiBase}/anfragen` als `multipart/form-data` gemäß Entwurf in Abschnitt 5. Bei 400 wird das betroffene Feld markiert; bei 413, 429, Serverfehler oder fehlender Verbindung wird der E-Mail-Ausweg angeboten → **keine Anfrage geht verloren**.
+4. **Speichern der Daten ist damit noch nicht umgesetzt** – das geht nur mit dem Server im Repo `Tools` (Phase 1/2). Die Website-Seite ist dafür fertig vorbereitet.
+
+**Abweichungen vom API-Entwurf (Abschnitt 5) – bitte in `API.md` übernehmen**
+- zusätzliche optionale Felder `strasse` und `ort` (Adresse des Hauses, wie gewünscht)
+- `plz` ist im Formular Pflicht
+- `konfiguration` hat das Format `{ version: 1, erstellt, variante, titel, zustand, kosten{min,max,nebenkostenAnteil,positionen[]}, foerderung{kfw159,beg,positionen[]}, finanzen|null }`
+
+**Getestet** (Chromium, Seite unter Unterpfad `/Website/` wie bei GitHub Pages):
+- alle Links auf allen Seiten erreichbar, keine absoluten Pfade
+- **keine einzige Anfrage an fremde Server**, keine JavaScript-Fehler, Inter und Chart.js laden lokal
+- Konfigurator per Tastatur erreichbar; Durchlauf „Haus teilen“ → Zusammenfassung → Haus-Check mit übernommener Konfiguration
+- Formular: Pflichtfeld-Meldungen, `.exe` wird abgewiesen, E-Mail-Ausweg ohne Server, Versand an simulierten Server (multipart mit allen Feldern + Datei) → Bestätigung
+
+**Platzhalter, die vor Livegang ersetzt werden müssen**
+- `kontaktEmail: 'kontakt@bodenlos.example'` in `assets/js/config.js` (offene Frage 4)
+- Impressum und Datenschutzerklärung (offene Frage 7; juristische Prüfung)
+
+**Zugriff / Blocker**
+- Repo `Website`: Claude Code kann lesen, aber **nicht pushen** – die Claude GitHub App ist für `BodenlosCM` nicht installiert. Lösung: unter https://claude.ai/connect-github GitHub verbinden und die App für `BodenlosCM` installieren.
+- Repo `Tools`: kein Zugriff (privat, gleiche Ursache). `API.md` und der Server können erst danach angelegt werden.
+- GitHub Pages ist noch nicht aktiviert (Settings → Pages → Deploy from a branch → `main` / root).
+
+**Vorschlag Phase 1 – Hosting für den Upload (zur Entscheidung, noch kein Code)**
+
+Empfehlung: **Option B, schlank, bei Hetzner (Deutschland)**
+- 1 kleiner Cloud-Server in Nürnberg/Falkenstein (Größenordnung 4–6 €/Monat) mit einer kleinen Server-Anwendung (z. B. Node.js oder Python), die nur `POST /v1/anfragen` anbietet; Dateien verschlüsselt im privaten Hetzner Object Storage (Größenordnung ab ca. 5 €/Monat) oder zunächst auf dem verschlüsselten Server-Volume. Testinstanz `test-api.<domain>` auf demselben Server.
+- AVV: bei Hetzner in der Cloud Console direkt abschließbar; Rechenzentren in DE/FI.
+- Benachrichtigung an Bodenlos per E-Mail über einen EU-Mailversand (z. B. SMTP des eigenen Mail-Anbieters), nur mit Hinweis, ohne Anhänge.
+- Warum B statt A/C: volle Kontrolle über die Daten, sehr geringe Fixkosten, keine Abhängigkeit von einem Formular-Anbieter; Upload bis 10 × 20 MB ist auf einem eigenen Server einfacher als bei serverlosen Funktionen (dort meist Request-Limits → signierte Upload-Links nötig).
+- Nachteil: Updates und Sicherheit selbst (automatische Sicherheitsupdates, Firewall, Backups einplanen).
+- Alternative, wenn kein Serverbetrieb gewünscht: **Option C bei Scaleway (Paris)** – Serverless Functions + Object Storage mit signierten Upload-Links, AVV verfügbar; mehr Einrichtungsaufwand, kaum Betrieb.
+- **Preise und Konditionen vor Buchung auf den Anbieter-Seiten prüfen** – hier nur Größenordnungen, nicht recherchiert.
+
+Voraussetzungen für Phase 1: Domain (für `api.<domain>`), Empfänger-E-Mail, Löschfrist, Zugriff auf Repo `Tools`.

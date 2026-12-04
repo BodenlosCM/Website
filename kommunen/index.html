@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Kommunen – Bodenlos</title>
+<meta name="description" content="Wohnraum in bestehenden Einfamilienhausgebieten schaffen, ohne neue Flächen zu versiegeln – Bodenlos für Kommunen.">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Bodenlos – zur Startseite">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2 26,13 26,16 2,16 2,13" fill="#4E7E5B"/><rect x="2" y="17" width="24" height="10" fill="#111110"/></svg>
+      Bodenlos
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="../hausbesitzer/">Für Hausbesitzer</a>
+      <a href="./" aria-current="page">Für Kommunen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Für Kommunen</div>
+      <h1>Wohnraum schaffen, ohne neue Flächen zu versiegeln.</h1>
+      <p class="lead">In vielen Einfamilienhausgebieten steckt ungenutzter Wohnraum. Bodenlos unterstützt Kommunen dabei, dieses Potenzial sichtbar zu machen und Eigentümerinnen und Eigentümer bei der Umsetzung zu begleiten.</p>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap">
+      <h2>Werkzeug für Kommunen</h2>
+      <!-- Platzhalter: Clemens legt das Kommunen-Tool unter kommunen/<toolname>/ ab und verlinkt es hier. -->
+      <div class="notice">
+        <p><strong>In Vorbereitung.</strong> Hier entsteht ein Werkzeug, mit dem Kommunen das Potenzial ihrer Bestandsgebiete einschätzen können.</p>
+      </div>
+      <p>Sie möchten schon jetzt mit uns sprechen? Schreiben Sie uns: <a class="js-mail" href="#">E-Mail an Bodenlos</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© Bodenlos</span>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script>
+document.querySelectorAll('.js-mail').forEach(a => {
+  a.href = 'mailto:' + window.BODENLOS.kontaktEmail + '?subject=' + encodeURIComponent('Anfrage einer Kommune');
+});
+</script>
+</body>
+</html>
